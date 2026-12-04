@@ -16,3 +16,8 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 服务端运行时持久化的模拟数据(首次启动自动生成)
+**/data/state.json
+.tmp/
+dist/

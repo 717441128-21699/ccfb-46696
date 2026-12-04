@@ -1,0 +1,21 @@
+{
+  "name": "harvest-dispatch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "麦收农机合作社对话式智能调度助手",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev -w @harvest/server",
+    "dev:web": "npm run dev -w @harvest/web",
+    "build": "npm run typecheck -w @harvest/server && npm run build -w @harvest/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "start": "npm run start -w @harvest/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.3"
+  }
+}
